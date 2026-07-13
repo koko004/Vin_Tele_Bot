@@ -1,0 +1,6 @@
+.git
+.github
+data
+logs
+*.md
+LICENSE

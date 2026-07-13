@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Favorites - Vin Tele Bot{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Favorites</h1>
+    <span class="badge" style="background-color: var(--primary-color); font-size: 0.9rem;">{{ favorites|length }} items</span>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex align-items-center">
+                <i class="bi bi-heart-fill me-2" style="color: var(--danger-color);"></i>
+                <h5 class="card-title mb-0">Watchlist</h5>
+            </div>
+            <div class="card-body">
+                <div class="row" id="favCardView">
+                    {% for item in favorites %}
+                    <div class="col-md-3 col-lg-2 mb-4">
+                        <div class="card h-100">
+                            {% if item.photo_url %}
+                            <div class="position-relative">
+                                <img src="{{ item.photo_url }}" class="card-img-top" alt="{{ item.title }}">
+                                <button class="btn position-absolute top-0 end-0 m-2 btn-favorite favorited"
+                                        onclick="toggleFavorite(this, '{{ item.item_id }}', '{{ item.title|e }}', '{{ item.price }}', '{{ item.currency }}', '{{ item.photo_url }}', '{{ item.url }}', '{{ item.query_name }}')"
+                                        style="background: rgba(220,53,69,0.9); border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-heart-fill" style="color: white; font-size: 0.9rem;"></i>
+                                </button>
+                            </div>
+                            {% else %}
+                            <div class="card-img-top d-flex align-items-center justify-content-center position-relative" style="background-color: var(--bg-input); height: 200px;">
+                                <i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
+                                <button class="btn position-absolute top-0 end-0 m-2 btn-favorite favorited"
+                                        onclick="toggleFavorite(this, '{{ item.item_id }}', '{{ item.title|e }}', '{{ item.price }}', '{{ item.currency }}', '', '{{ item.url }}', '{{ item.query_name }}')"
+                                        style="background: rgba(220,53,69,0.9); border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-heart-fill" style="color: white; font-size: 0.9rem;"></i>
+                                </button>
+                            </div>
+                            {% endif %}
+                            <div class="card-body p-3">
+                                <h6 class="card-title mb-2">{{ item.title }}</h6>
+                                <p class="card-text mb-1">
+                                    <span class="fw-bold" style="font-size: 1.1rem; color: var(--primary-color);">{{ item.price }} {{ item.currency }}</span>
+                                    {% if item.price_changed %}
+                                    <span class="badge bg-warning ms-1" style="font-size: 0.7rem;"><i class="bi bi-arrow-change"></i> Price changed</span>
+                                    {% endif %}
+                                </p>
+                                <p class="card-text small mb-0" style="color: var(--text-muted);">
+                                    <i class="bi bi-calendar me-1"></i> Added {{ item.added_at }}
+                                </p>
+                            </div>
+                            <div class="card-footer p-3" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+                                <a href="{{ item.url }}" target="_blank" class="btn btn-primary w-100">
+                                    <i class="bi bi-box-arrow-up-right me-1"></i> View on Vinted
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="col-12 text-center py-5">
+                        <i class="bi bi-heart" style="font-size: 3rem; color: var(--text-muted);"></i>
+                        <p class="mt-3" style="color: var(--text-muted);">No favorites yet. Click the heart icon on any item to add it here.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleFavorite(btn, itemId, title, price, currency, photoUrl, url, queryName) {
+    fetch('/toggle_favorite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            item_id: itemId,
+            title: title,
+            price: parseFloat(price),
+            currency: currency,
+            photo_url: photoUrl,
+            url: url,
+            query_name: queryName
+        })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.status === 'removed') {
+            const card = btn.closest('.col-md-3, .col-lg-2');
+            card.style.transition = 'opacity 0.3s, transform 0.3s';
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.8)';
+            setTimeout(() => card.remove(), 300);
+        }
+    });
+}
+</script>
+{% endblock %}

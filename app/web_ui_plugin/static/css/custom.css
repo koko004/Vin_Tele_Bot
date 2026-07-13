@@ -1,0 +1,512 @@
+/* Custom styles for Vinted Notifications Web UI - Dark Theme */
+
+/* Global styles */
+:root {
+    --primary-color: #09B1BA;
+    --secondary-color: #007782;
+    --accent-color: #FF5E5B;
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-card: #1e2a3a;
+    --bg-input: #2a3a4a;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --text-color: #e0e0e0;
+    --text-muted: #8a9aae;
+    --border-color: #2a3a4a;
+    --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.5);
+    --transition-speed: 0.3s;
+    --border-radius: 0.5rem;
+    --purple-color: #8A2BE2;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-color);
+}
+
+/* Header and navigation styles */
+.app-header {
+    background: linear-gradient(to right, var(--bg-secondary), var(--purple-color));
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    color: white !important;
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+}
+
+.nav-link.active {
+    background-color: var(--primary-color);
+    border-radius: var(--border-radius);
+    color: white !important;
+}
+
+.nav-link:hover:not(.active) {
+    background-color: rgba(9, 177, 186, 0.15);
+    color: var(--primary-color) !important;
+    border-radius: var(--border-radius);
+}
+
+/* Header button */
+.header-btn {
+    border-radius: var(--border-radius);
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+}
+
+.header-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Main content */
+main {
+    padding-bottom: 2rem;
+}
+
+/* Card styles */
+.card-header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.card {
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    background-color: var(--bg-card);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* Product cards */
+#cardView .card {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+#cardView .card-img-top {
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#cardView .card-body {
+    padding: 0.75rem;
+}
+
+#cardView .card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    height: auto;
+    max-height: 2.4rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: var(--text-color);
+}
+
+#cardView .card-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+#cardView .card-footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 0.75rem;
+}
+
+/* Table hover */
+.table-hover tbody tr:hover {
+    background-color: rgba(9, 177, 186, 0.1);
+}
+
+/* Process status */
+.process-status {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+}
+
+/* Button styles */
+.btn {
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn-animate {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-animate::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn-animate:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.btn-icon {
+    padding: 0.25rem 0.5rem;
+}
+
+/* Heart / Favorite button */
+.btn-favorite {
+    background: rgba(42, 58, 74, 0.85);
+    border: none;
+    color: var(--text-muted);
+    transition: all 0.25s ease;
+    backdrop-filter: blur(4px);
+}
+
+.btn-favorite i {
+    transition: all 0.25s ease;
+}
+
+.btn-favorite:hover {
+    background: rgba(220, 53, 69, 0.85);
+    color: white;
+    transform: scale(1.15);
+}
+
+.btn-favorite:hover i {
+    color: white;
+}
+
+.btn-favorite.favorited {
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+}
+
+.btn-favorite.favorited i {
+    color: white;
+}
+
+.btn-favorite:active {
+    transform: scale(0.85);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover, .btn-outline-primary:focus {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-outline-info {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-info:hover, .btn-outline-info:focus {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-outline-secondary {
+    color: var(--text-muted);
+    border-color: var(--border-color);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--bg-input);
+    border-color: var(--text-muted);
+    color: var(--text-color);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+    color: white;
+}
+
+/* View toggle buttons */
+.btn-group .btn {
+    border-radius: var(--border-radius);
+    margin: 0 2px;
+}
+
+.btn-group .btn.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* Flash messages */
+.flash-message {
+    box-shadow: var(--shadow-md);
+    border-radius: var(--border-radius);
+    border: none;
+}
+
+/* Form controls */
+.form-control {
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 0.75rem;
+    background-color: var(--bg-input);
+    color: var(--text-color);
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(9, 177, 186, 0.25);
+    background-color: var(--bg-input);
+    color: var(--text-color);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.form-select {
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    background-color: var(--bg-input);
+    color: var(--text-color);
+}
+
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(9, 177, 186, 0.25);
+    background-color: var(--bg-input);
+    color: var(--text-color);
+}
+
+.form-label {
+    color: var(--text-color);
+}
+
+.form-text {
+    color: var(--text-muted);
+}
+
+/* Switches */
+.form-switch .form-check-input {
+    background-color: var(--bg-input);
+    border-color: var(--border-color);
+}
+
+.form-switch .form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-check-label {
+    color: var(--text-color);
+}
+
+/* Modal dialogs */
+.modal-content {
+    border-radius: var(--border-radius);
+    border: none;
+    overflow: hidden;
+    background-color: var(--bg-card);
+}
+
+.modal-header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+    color: var(--text-color);
+}
+
+.modal-footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem 0;
+}
+
+.footer a {
+    color: var(--primary-color);
+}
+
+.footer a:hover {
+    color: var(--primary-color) !important;
+    text-decoration: underline !important;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+    padding: 0.35em 0.65em;
+    border-radius: 1rem;
+}
+
+.badge.bg-secondary {
+    background-color: var(--bg-input) !important;
+    color: var(--text-color) !important;
+}
+
+.badge.bg-success {
+    background-color: var(--success-color) !important;
+}
+
+/* List view */
+#listView .table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#listView .table th {
+    border-top: none;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+#listView .table td {
+    vertical-align: middle;
+    padding: 0.75rem;
+    color: var(--text-color);
+}
+
+#listView .img-thumbnail {
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+}
+
+/* Alert styles */
+.alert {
+    border-radius: var(--border-radius);
+    border: none;
+}
+
+.alert-success {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+}
+
+.alert-warning {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: var(--warning-color);
+    border: 1px solid var(--warning-color);
+}
+
+.alert-info {
+    background-color: rgba(9, 177, 186, 0.2);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: var(--bg-secondary);
+}
+
+/* Text colors */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Table */
+.table {
+    color: var(--text-color);
+}
+
+.table > :not(caption) > * > * {
+    background-color: transparent;
+    color: var(--text-color);
+    border-bottom-color: var(--border-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 1rem;
+    }
+
+    .btn {
+        margin-bottom: 0.5rem;
+    }
+
+    .app-header .version-info {
+        display: none !important;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+}
