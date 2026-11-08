@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  vinted-notifications:
+    image: koko004/vinted_telegram_bot:latest
+    ports:
+      - "8000:8000"
+      - "8080:8080"
+    volumes:
+      - VN_data:/app/data
+      - VN_logs:/app/logs
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      - TZ=Europe/Madrid
+
+volumes:
+  VN_data:
+  VN_logs:
